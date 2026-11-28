@@ -670,7 +670,7 @@ Unchanged by this section: `FLEET.toml`, the APPR human gate, `spend_cap_usd = 1
 | **Task** | `refactor` / subtype `upgrade` |
 | **Assignee** | z.ai **GLM-5.3** (coding) |
 | **System** | Agentic fleet — campaign `NYESO1-A0201` |
-| **Repository** | `wetware-hq/wing` — path `fleets/campaigns/NYESO1-A0201/` |
+| **Repository** | `wetwareorg/wing` — path `fleets/campaigns/NYESO1-A0201/` |
 | **Advisory** | `recommendations.md` (fleet-truth reconciled; wet-lab items → `CASE.md`) |
 
 ### 10.1 What you are being asked to do
@@ -810,7 +810,7 @@ python3 -c "import ast; ast.parse(open('fleets/campaigns/NYESO1-A0201/modal_laye
 
 | Pin | Value |
 |---|---|
-| Layer-2 base image | `ghcr.io/wetware-hq/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6` |
+| Layer-2 base image | `ghcr.io/wetwareorg/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6` |
 | Worker wheel | `bindi-0.2.0-py3-none-any.whl`, sha256 `6554960c1864ee3aabb64eccc7f639a78613daf2bb28b966abc27da1cb7d4e42`, commit `70b6c6c` |
 | Binder chain id | `D` |
 | Contact cutoff | 4.0 Å heavy-atom (G7) |

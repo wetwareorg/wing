@@ -1,4 +1,4 @@
-# FLEET — wetware-hq Synthetic Immunology Case Fleet
+# FLEET — wetwareorg Synthetic Immunology Case Fleet
 
 **System card · variant: agentic swarm/fleet**
 

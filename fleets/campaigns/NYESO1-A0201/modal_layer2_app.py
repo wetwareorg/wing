@@ -62,7 +62,7 @@ DEPLOY (when Campaign approver chooses to, under the APPR gate - do not run now)
      to the Modal CLI token env vars), or run ./launch_modal_l2.sh.
   1. Create the ghcr read-only pull Secret on Modal (dashboard or CLI). ghcr package
      pulls need a GitHub token with `read:packages`:
-         REGISTRY_USERNAME = <a GitHub username with read access to wetware-hq packages>
+         REGISTRY_USERNAME = <a GitHub username with read access to wetwareorg packages>
          REGISTRY_PASSWORD = <that token value>
      Name it exactly "ghcr-wetware-ro".
   2. `modal deploy modal_layer2_app.py`   (or `modal run ... ::main`)
@@ -83,7 +83,7 @@ import modal
 # replaced by a tag. Using @sha256:... keeps the pull reproducible.
 # -----------------------------------------------------------------------------
 BINDI_FLEET_ENV_DIGEST = (
-    "ghcr.io/wetware-hq/bindi-fleet-env"
+    "ghcr.io/wetwareorg/bindi-fleet-env"
     "@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6"
 )
 
@@ -123,7 +123,7 @@ WORKER_WHEEL = "bindi-0.2.0-py3-none-any.whl"
 WORKER_WHEEL_SHA256 = (
     "6554960c1864ee3aabb64eccc7f639a78613daf2bb28b966abc27da1cb7d4e42"
 )
-WORKER_COMMIT = "70b6c6c"  # wetware-hq/bindi
+WORKER_COMMIT = "70b6c6c"  # wetwareorg/bindi
 
 # DEFECT D1 FIX (2026-10-21). The wheel is a BUILD ARTIFACT and is deliberately not
 # committed, so its path has to be resolved, not assumed. A bare relative

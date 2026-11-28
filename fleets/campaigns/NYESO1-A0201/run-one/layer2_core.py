@@ -16,7 +16,7 @@ RUN_ONE_JOB_ID = "prot_des_TY6KzyxULq8mACflXbhn"
 
 LAYER2_PINS = {
     "base_image_digest": (
-        "ghcr.io/wetware-hq/bindi-fleet-env"
+        "ghcr.io/wetwareorg/bindi-fleet-env"
         "@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6"
     ),
     "worker_wheel": "bindi-0.2.0-py3-none-any.whl",
