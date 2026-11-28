@@ -358,7 +358,7 @@ mitigation = "if a non-Boltz pLDDT source is ever added, the worker must assert 
 [platform.modal_layer2]
 in_scope       = "CPU execution host for the ipSAE scoring worker (layer 2)"
 still_rejected = "GPU design self-hosting on Modal (unchanged, see infra.json excluded_tools)"
-image          = "ghcr.io/wetware-hq/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6"
+image          = "ghcr.io/wetwareorg/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6"
 image_api      = "modal.Image.from_registry, private ghcr via Modal Secret REGISTRY_USERNAME + REGISTRY_PASSWORD (GitHub token needs read:packages)"
 code           = "modal_layer2_app.py"
 gpu            = "none"
@@ -553,12 +553,12 @@ verdict           = "ALL FOUR GATES PASS (machine pass only; no specificity or s
 G1 = "PASS - submit accepted, job id returned, num_proteins 10 (recorded at submission)"
 G2 = "PASS - 0.50 USD <= 1.00 and <= spend_cap_usd 15.00. ESTIMATE-DERIVED: no billed figure exists on the API (see costs.spent_to_date_usd)."
 G3 = "PASS - 10/10 designs returned metrics.json, <id>_predicted.cif and pae.npz; all mirrored off-API into run-one/artifacts/ in this repo on 2026-10-21, day 1 of the 7-day retention clock"
-G4 = "PASS - 10/10 parsed in ghcr.io/wetware-hq/bindi-fleet-env@sha256:7e8762ae... with podman; ZERO TokenAlignmentError; pLDDT std per design ranges 2.79 to 10.81, all >> 1e-6, so the zero-variance placeholder test did not fire on any design; plddt.present true for all 10"
+G4 = "PASS - 10/10 parsed in ghcr.io/wetwareorg/bindi-fleet-env@sha256:7e8762ae... with podman; ZERO TokenAlignmentError; pLDDT std per design ranges 2.79 to 10.81, all >> 1e-6, so the zero-variance placeholder test did not fire on any design; plddt.present true for all 10"
 plausibility_indicator = "HIT (NON-GATING, TRANSFERRED thresholds): 5 of 10 designs meet iptm >= 0.60 AND chain-D mean pLDDT >= 80. Best: pres_KvvXtVa6yakB17EmB1Ge, iptm 0.9825, chain-D mean pLDDT 82.02. Thresholds are transferred from a protein-protein benchmark with no pMHC complexes; they are NOT calibrated for this target."
 
 [run_one.result.layer2]
 run_how      = "layer2_orchestrator.py (full bundle + legacy ipSAE); bindi 0.2.0 wheel; outputs run-one/artifacts/layer2_bundle.json and layer2_results.json (regenerated 2026-10-23)"
-image        = "ghcr.io/wetware-hq/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6"
+image        = "ghcr.io/wetwareorg/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6"
 gating       = ["iptm", "plddt"]
 non_gating   = ["ipsae", "min_ipsae"]
 token_align  = "483 PAE tokens == 483 polymer residues for all 10 (A 275 + B 99 + C 9 + D 73); one token per residue, no ligand"
@@ -613,7 +613,7 @@ cutoff_sensitivity_angstrom = 5.0
 atoms         = "heavy only, hydrogens excluded"
 environments  = [
   "local venv: Python 3.13.5, gemmi 0.7.5",
-  "pinned image ghcr.io/wetware-hq/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6 under podman 5.4.2, gemmi 0.7.5, numpy 2.4.6, Python 3.13.16",
+  "pinned image ghcr.io/wetwareorg/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6 under podman 5.4.2, gemmi 0.7.5, numpy 2.4.6, Python 3.13.16",
 ]
 environments_agree = "contact results bit-identical across both"
 bsa_method    = "biotite 2.0.0 Shrake-Rupley, Single vdw radii, 200 points; local venv only (biotite absent from the pinned image). freesasa unusable on this box: wheel fails to build on Python 3.13. No proxy substituted."

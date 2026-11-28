@@ -18,7 +18,7 @@
       "conflict": "infra.engineer-993b2f1.json and this file disagreed about OD-8 (widen the content address beyond the four-tuple).",
       "kept": "the CONVERGED/newer statement from infra.json: the ghcr image digest is already IN the content address, reconciled to registry digest 7e8762ae, so the FIRST HALF of OD-8 is CLOSED; the remaining half is the code/script hash (adopt Workflow RO-Crate over CWL/Nextflow eventually).",
       "discarded": "the engineer file's older wording, recorded here so it is not lost: 'OD-8: widen content address to include ghcr image digest + code/script hash (adopt Workflow RO-Crate over CWL/Nextflow eventually)' - i.e. it still listed the image digest as OUTSTANDING, and carried no record of the pinned bindi deps / built ghcr fleet-env image.",
-      "why": "the converged file is newer (generated 2026-10-20T19:41+11:00 vs 2026-10-20 undated), it is the file both authors converged on, and its claim is checkable on the box: image ghcr.io/wetware-hq/bindi-fleet-env:2026-10-20 digest sha256:7e8762ae... is recorded in tools.containers and in provenance.content_address_current.",
+      "why": "the converged file is newer (generated 2026-10-20T19:41+11:00 vs 2026-10-20 undated), it is the file both authors converged on, and its claim is checkable on the box: image ghcr.io/wetwareorg/bindi-fleet-env:2026-10-20 digest sha256:7e8762ae... is recorded in tools.containers and in provenance.content_address_current.",
       "unverified": "this resolution is a documentation reconciliation only. Nothing was re-run to re-verify the digest as part of the 2026-10-21 consolidation."
     }
   },
@@ -38,7 +38,7 @@
       "kind": "manifest",
       "tool": "campaign manifest (FLEET.toml + CASE.md)",
       "runtime": "human-authored, version-controlled",
-      "location": "git wetware-hq/bindi, mirrored to wetware-hq/wing fleets/",
+      "location": "git wetwareorg/bindi, mirrored to wetwareorg/wing fleets/",
       "cost_usd": 0.0,
       "owner": "Science lead",
       "verified": "on_box"
@@ -215,7 +215,7 @@
             "found": "still not installed (not needed unless SASA terms are added)"
           }
         ],
-        "dependency_declaration_gap": "RESOLVED for gemmi/biopython/numpy: bindi/pyproject.toml now declares them as floors and deploy/requirements-fleet-env.txt pins them EXACTLY (bindi PR #15); the reproducible env is the ghcr image ghcr.io/wetware-hq/bindi-fleet-env:2026-10-20@sha256:7e8762aebc33... The bare box main checkout still needs `pip install` or the image to run the worker.",
+        "dependency_declaration_gap": "RESOLVED for gemmi/biopython/numpy: bindi/pyproject.toml now declares them as floors and deploy/requirements-fleet-env.txt pins them EXACTLY (bindi PR #15); the reproducible env is the ghcr image ghcr.io/wetwareorg/bindi-fleet-env:2026-10-20@sha256:7e8762aebc33... The bare box main checkout still needs `pip install` or the image to run the worker.",
         "fix_owned_by_engineer": "DONE: deps pinned in bindi/pyproject.toml + deploy/requirements-fleet-env.txt, ghcr image built+pushed, content address widened to the image digest (bindi PR #15)",
         "verified": "on_box"
       },
@@ -254,9 +254,9 @@
       "role": "environment snapshot / backup of fleet environments; the layer-2 descriptor environment",
       "registry": "ghcr.io (GitHub Container Registry)",
       "auth": "GITHUB_PAT (classic, repo + packages scope; value not stored here)",
-      "image": "ghcr.io/wetware-hq/bindi-fleet-env:2026-10-20",
+      "image": "ghcr.io/wetwareorg/bindi-fleet-env:2026-10-20",
       "digest": "sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6",
-      "built_from": "wetware-hq/bindi deploy/fleet-env.Dockerfile (bindi PR #15, draft)",
+      "built_from": "wetwareorg/bindi deploy/fleet-env.Dockerfile (bindi PR #15, draft)",
       "exact_pins": [
         "gemmi==0.7.5",
         "biopython==1.88",
@@ -275,7 +275,7 @@
     },
     "version_control": {
       "github": {
-        "org": "wetware-hq",
+        "org": "wetwareorg",
         "repos": [
           "bindi (code, MIT, v0.1.0)",
           "wing (fleet backup, fleets/)"
@@ -314,7 +314,7 @@
     },
     "modal_layer2_cpu_host": {
       "role": "optional CPU execution host for the interface_descriptor_worker (layer 2)",
-      "image": "ghcr.io/wetware-hq/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6",
+      "image": "ghcr.io/wetwareorg/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6",
       "code": "fleets/campaigns/NYESO1-A0201/modal_layer2_app.py",
       "gpu": "none (CPU only)",
       "see": "modal_scope_note, layer_2_modal_cpu_host",
@@ -396,7 +396,7 @@
       "used_for": "every threshold and keep-fraction in layer 2"
     },
     "calibration_note": "Every roc_auc above is a threshold TRANSFERRED from Adaptyv's own columns, not computed under our stack. calibrated_with names the producing implementation per descriptor so a reproducible pin is never mistaken for a calibrated number. Campaign one is itself the calibration experiment.",
-    "recompute_environment": "Any descriptor recompute/recalibration MUST run inside the ghcr image ghcr.io/wetware-hq/bindi-fleet-env:2026-10-20 (numpy==2.4.6), NOT on the bare box (numpy 2.5.4). The box is now the divergent env; every descriptor number quoted before 2026-10-20 night was computed under 2.5.4, so an on-box recompute would inherit the flaw it is meant to settle.",
+    "recompute_environment": "Any descriptor recompute/recalibration MUST run inside the ghcr image ghcr.io/wetwareorg/bindi-fleet-env:2026-10-20 (numpy==2.4.6), NOT on the bare box (numpy 2.5.4). The box is now the divergent env; every descriptor number quoted before 2026-10-20 night was computed under 2.5.4, so an on-box recompute would inherit the flaw it is meant to settle.",
     "shape_complementarity_parameters": {
       "source": "read from sc-rs settings.rs at embedded checkout befcc6c (0.2.0 exposes no settings argument), not chosen by us",
       "probe_radius_A": 1.7,
@@ -524,7 +524,7 @@
   },
   "code_and_provenance": {
     "repository": "wetwarehq/bindi (MIT, version 0.1.0)",
-    "backup_repository": "github.com/wetware-hq/wing under fleets/campaigns/NYESO1-A0201/ (moved from fleets/NYESO1-A0201/ on 2026-10-21)",
+    "backup_repository": "github.com/wetwareorg/wing under fleets/campaigns/NYESO1-A0201/ (moved from fleets/NYESO1-A0201/ on 2026-10-21)",
     "open_prs": [
       {
         "id": "PR #14",
@@ -608,7 +608,7 @@
     "image_formal_verification_2026_10_21": {
       "verdict": "FUNCTIONS, with one claim CORRECTED. Re-proved live on this box 2026-10-21 ~18:45 (Australia/Sydney) after the box reset destroyed podman and all prior local state. Nothing here is cited from before the reset.",
       "runtime": "podman 5.4.2, installed fresh. The FIRST pull failed on corrupt pre-reset overlay storage and required `podman system reset` before it would pull clean.",
-      "pull": "ghcr.io/wetware-hq/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6 pulled BY FULL DIGEST; podman reports that digest back character-for-character. config sha256:cf153c6899717e4d38f6a855ae40bfd2a4abec0c30d5a1e1f982698023adfdbb, 291 MB, linux/amd64.",
+      "pull": "ghcr.io/wetwareorg/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6 pulled BY FULL DIGEST; podman reports that digest back character-for-character. config sha256:cf153c6899717e4d38f6a855ae40bfd2a4abec0c30d5a1e1f982698023adfdbb, 291 MB, linux/amd64.",
       "CORRECTION_image_does_not_contain_the_worker": "The pinned image does NOT contain the ipSAE worker. Installed bindi 0.1.0 in /usr/local/lib/python3.13/site-packages/bindi ships ONLY cli, curate, generate, policy, resource, run - there is NO ipsae.py, and `python -c 'import bindi.ipsae'` raises ModuleNotFoundError in-image. /opt/bindi/src/bindi has the same six modules. This is an ENVIRONMENT image, not a worker image. Any claim or plan that `python -m bindi.ipsae ...` runs off the bare image is WRONG and would fail at import. The worker source must be mounted in (or the image rebuilt from a bindi revision that includes it).",
       "environment_verified_in_image": "python 3.13.16, numpy 2.4.6, gemmi 0.7.5, biopython 1.88, shape_complementarity 0.2.0 - all imported successfully in-image.",
       "entrypoint": "NONE. Cmd is only a smoke test: python -c \"import gemmi, Bio, numpy, shape_complementarity; print('fleet-env ok')\". WorkingDir /opt/bindi, User unset. Consequence: modal.Image.from_registry needs NO Image.entrypoint([...]) override - this closes the one open item in layer_2_modal_cpu_host.image.can_use_unmodified.",
@@ -625,10 +625,10 @@
     },
     "layer2_execution_pin": {
       "why_two_coordinates": "The pinned ghcr image does NOT contain the worker (verified in-image 2026-10-21: python -m bindi.ipsae -> No module named bindi.ipsae; it ships bindi 0.1.0 without ipsae.py, gates.py, case.py, e2e.py, boltz.py or data.py). The worker is appended as a wheel layer, so the ghcr digest pins the BASE ENVIRONMENT only and the worker version must be pinned separately. Two coordinates, both required to reproduce a layer-2 result.",
-      "base_image_digest": "ghcr.io/wetware-hq/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6",
+      "base_image_digest": "ghcr.io/wetwareorg/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6",
       "worker_wheel": "bindi-0.2.0-py3-none-any.whl",
       "worker_wheel_sha256": "6554960c1864ee3aabb64eccc7f639a78613daf2bb28b966abc27da1cb7d4e42",
-      "worker_commit": "wetware-hq/bindi 70b6c6c",
+      "worker_commit": "wetwareorg/bindi 70b6c6c",
       "wheel_build_command": "podman run --rm -v <bindi>:/src -w /src <base digest> sh -lc 'pip wheel --no-deps --wheel-dir /src/dist /src' - built INSIDE the pinned base so the build env is the pinned one (python 3.13.16, pip 26.2.1).",
       "wheel_verified_contents": "26 files, no duplicate archive paths; ipsae.py 15160 B (byte-identical to source, sha256 86ef03c2...), gates.py 23935, case.py 13094, e2e.py 18768, boltz.py 18580, data.py 2313, plus bindi/data/benchmark.toml and bindi/data/tool_tiers.toml.",
       "install_proof": "wheel installed into an EPHEMERAL container from the pinned base (pip uninstalled bindi 0.1.0, installed 0.2.0, no dependency touched); python -m bindi.ipsae then resolved from /usr/local/lib/python3.13/site-packages/bindi/ipsae.py with NO source mounted and PYTHONPATH unset, and returned ipsae 0.2 / 0.0774, min_ipsae 0.0774, complex_plddt 80.05, plddt.present true, exit 0.",
@@ -674,7 +674,7 @@
     "status": "deployed 2026-10-23; run-one 10-design starmap completed (ap-HPPAF8OwXnpUdNvYrxaB6s); results in run-one/artifacts/layer2_results_modal.json",
     "image": {
       "modal_api": "modal.Image.from_registry(tag, secret=...)",
-      "tag_pinned_by_digest": "ghcr.io/wetware-hq/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6",
+      "tag_pinned_by_digest": "ghcr.io/wetwareorg/bindi-fleet-env@sha256:7e8762aebc3390611aafe0b67d925e567199d519e638113a80da33b86246a8e6",
       "digest_is_content_address": "same digest as the pinned ghcr image elsewhere in this file; MUST NOT be replaced by a tag",
       "private_registry_auth": "ghcr.io is private -> Modal Secret 'ghcr-wetware-ro' holding REGISTRY_USERNAME + REGISTRY_PASSWORD (a GitHub token with read:packages). Fine-grained tokens expose Packages only when the org allows it, so a classic token with read:packages is the reliable form. Per https://modal.com/docs/guide/private-registries.",
       "add_python": "NOT used - the fleet-env image already has python+pip on PATH",

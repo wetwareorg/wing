@@ -152,7 +152,7 @@ of them. They change nothing in `FLEET.toml`.
   inter-chain distance cutoffs **4.0 A primary, 5.0 A sensitivity**. Verdicts use 4.0 A.
 - Run in two environments with **bit-identical** contact results: local `python3` 3.13.5 venv
   with gemmi 0.7.5, and the pinned image
-  `ghcr.io/wetware-hq/bindi-fleet-env@sha256:7e8762ae...` under podman 5.4.2 (gemmi 0.7.5,
+  `ghcr.io/wetwareorg/bindi-fleet-env@sha256:7e8762ae...` under podman 5.4.2 (gemmi 0.7.5,
   numpy 2.4.6, Python 3.13.16).
 - Buried surface area: `biotite` 2.0.0 Shrake-Rupley (`vdw_radii="Single"`, 200 test points),
   **local venv only** — biotite is not in the pinned image. `freesasa` was not usable: its
